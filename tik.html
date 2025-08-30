@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chat & Video Room</title>
+  <style>
+    body { font-family: Arial; background: #f4f4f4; padding: 20px; }
+    #chat-box { height: 300px; overflow-y: scroll; border: 1px solid #ccc; background: #fff; padding: 10px; margin-bottom: 10px; }
+    #message-input { width: 70%; }
+    #send-btn, #video-btn { padding: 10px; margin: 5px; }
+    .admin-controls { background: #eee; padding: 10px; margin-top: 20px; }
+  </style>
+</head>
+<body>
+
+  <h2>Join Chat Room</h2>
+  <input type="text" id="pin-input" placeholder="Enter Room PIN" />
+  <button onclick="joinRoom()">Join</button>
+
+  <div id="room-section" style="display:none;">
+    <h3>Room: <span id="room-pin-display"></span></h3>
+    <div id="chat-box"></div>
+    <input type="text" id="message-input" placeholder="Type your message..." />
+    <button id="send-btn">Send</button>
+    <button id="video-btn">Start Video Call</button>
+
+    <div class="admin-controls" id="admin-panel" style="display:none;">
+      <h4>Admin Controls</h4>
+      <button onclick="kickUser()">Kick User</button>
+      <button onclick="muteUser()">Mute User</button>
+      <button onclick="broadcastMessage()">Broadcast Message</button>
+    </div>
+  </div>
+
+  <script>
+    let isAdmin = false;
+    let roomPIN = "";
+
+    function joinRoom() {
+      roomPIN = document.getElementById('pin-input').value;
+      if (!roomPIN) return alert("Enter a valid PIN");
+
+      // Simulate admin login if PIN is '9999'
+      isAdmin = roomPIN === "9999";
+
+      document.getElementById('room-section').style.display = 'block';
+      document.getElementById('room-pin-display').innerText = roomPIN;
+
+      if (isAdmin) {
+        document.getElementById('admin-panel').style.display = 'block';
+      }
+    }
+
+    document.getElementById('send-btn').onclick = () => {
+      const msg = document.getElementById('message-input').value;
+      const chatBox = document.getElementById('chat-box');
+      chatBox.innerHTML += `<p><strong>${isAdmin ? "Admin" : "User"}:</strong> ${msg}</p>`;
+      document.getElementById('message-input').value = '';
+    };
+
+    document.getElementById('video-btn').onclick = () => {
+      alert("Video call feature will use WebRTC or a third-party API like Twilio.");
+    };
+
+    function kickUser() {
+      alert("User has been kicked.");
+    }
+
+    function muteUser() {
+      alert("User has been muted.");
+    }
+
+    function broadcastMessage() {
+      const chatBox = document.getElementById('chat-box');
+      chatBox.innerHTML += `<p><strong>Admin Broadcast:</strong> Please follow the rules.</p>`;
+    }
+  </script>
+
+</body>
+</html>
